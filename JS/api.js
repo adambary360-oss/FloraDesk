@@ -1,6 +1,6 @@
-export async function getPlantsData(url) {
+export async function getPlantsData() {
   try {
-    const response = await fetch(url);
+    const response = await fetch("data/data.json");
     if (!response.ok) {
       throw new Error(`Erreur HTTP ${response.status} lors du chargement de ${url}`);
     }
@@ -10,7 +10,6 @@ export async function getPlantsData(url) {
     return data;
   } catch (error) {
     console.error("Erreur chargement données :", error.message);
-    return data;
   }
 }
 
