@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="input.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <script type="module" src="./JS/main.js" ></script>
+</head>
+
+<body class="flex">
+  <aside class="flex flex-col items-center min-h-screen p-4 w-1/6  bg-[#174c38] ">
+    <h1 class="text-3xl my-9 text-white font-bold">FloraDesk</h1>
+    <span class="text-gray-400   text-sm">ESPACE DE TRAVAIL</span>
+    <ul class="flex flex-col gap-3 w-full  ">
+      <a href="index.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Tableau de bord
+        </li>
+      </a>
+      <a href="Inventaire.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Inventaire
+        </li>
+      </a>
+      <a href="Météo.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Météo
+        </li>
+      </a>
+      <a href="Suivi.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Suivi
+        </li>
+      </a>
+
+    </ul>
+
+  </aside>
+
+  <main class="flex flex-col items-center w-full">
+
+    <section id="nav-meteo">
+
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+          CONDITIONS LOCALES
+        </p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Météo agricole
+        </h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Consultez un scénario météo fictif pour planifier les soins.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <div class="lg:col-span-8 rounded-2xl bg-white border border-slate-200/80 p-5 space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="city-select" class="text-xs sm:text-sm font-semibold text-slate-800">
+              Choisir une ville
+            </label>
+            <select id="city-select"
+              class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 outline-none min-w-[200px]">
+              <option value="Safi">Safi</option>
+              <option value="Rabat">Rabat</option>
+              <option value="Casablanca">Casablanca</option>
+              <option value="Agadir">Agadir</option>
+              <option value="Marrakech">Marrakech</option>
+              <option value="Youssoufia">Youssoufia</option>
+              <option value="Nador">Nador</option>
+              <option value="Meknès">Meknès</option>
+            </select>
+          </div>
+
+          <div id="weather-loading"
+            class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm font-medium text-slate-600">
+            Chargement des données météo...
+          </div>
+
+          <div id="weather-error"
+            class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-6 text-center text-sm font-medium text-rose-600">
+            Impossible de charger la météo pour cette ville.
+          </div>
+
+          <!-- Carte météo -->
+          <div id="weather-card"
+            class="rounded-2xl bg-gradient-to-br from-[#1d5c43] via-[#134532] to-[#0b291e] p-6 text-white">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p id="weather-city-label"
+                  class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200/80">
+                  CONDITIONS ACTUELLES · SAFI
+                </p>
+                <p id="weather-temp" class="mt-4 text-4xl sm:text-5xl font-extrabold leading-none">
+                  22°C
+                </p>
+                <p id="weather-desc" class="mt-2.5 text-base font-semibold text-white">
+                  Ensoleillé
+                </p>
+              </div>
+
+              <span id="weather-icon" class="text-xl text-amber-200">
+                ☀️
+              </span>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-5 text-xs sm:text-sm text-emerald-100/85">
+              <span id="weather-wind">💨 Vent 14 km/h</span>
+              <span id="weather-rain">💧 Pluie 0 mm</span>
+            </div>
+          </div>
+        </div>
+
+        
+
+          <div class="rounded-2xl bg-white border border-slate-200/80 p-5">
+            <h3 class="text-base font-bold text-slate-900">
+              Tester les états
+            </h3>
+            <p class="mt-1 text-xs text-slate-500">
+              Prévisualisez les messages de chargement et d'erreur de cette interface.
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-state-loading"
+                class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700">
+                Chargement
+              </button>
+              <button type="button" id="btn-state-error"
+                class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700">
+                Erreur
+              </button>
+              <button type="button" id="btn-state-retry"
+                class="rounded-xl bg-[#dceae1] px-3.5 py-2 text-xs font-semibold text-emerald-900">
+                Réessayer
+              </button>
+            </div>
+          </div>
+        
+    </section>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

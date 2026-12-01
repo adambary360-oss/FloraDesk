@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="input.css">
+  
+  <script type="module" src="./JS/main.js" ></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex">
+  <aside class="flex flex-col items-center min-h-screen p-4 w-1/6  bg-[#174c38] ">
+    <h1 class="text-3xl my-9 text-white font-bold">FloraDesk</h1>
+    <span class="text-gray-400   text-sm">ESPACE DE TRAVAIL</span>
+    <ul class="flex flex-col gap-3 w-full  ">
+      <a href="index.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Tableau de bord
+      </li></a>
+      <a href="Inventaire.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Inventaire
+      </li></a>
+      <a href="Météo.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Météo 
+      </li></a>
+      <a href="Suivi.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Suivi
+      </li></a>
+
+    </ul>
+
+  </aside>
+
+  <main class="flex flex-col items-center w-full">
+    <section class="w-[90%] flex flex-col gap-3" id="nav-dashboard">
+      <div class="w-[70%] p-6">
+        <p class="text-xs font-semibold text-[#15472d] uppercase">Aperçu</p>
+        <h2 class="text-2xl font-bold text-stone-900">Tableau de bord</h2>
+        <p class="text-sm text-stone-600">Indicateurs clés de l'inventaire en temps réel.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-4 w-full sm:grid-cols-3">
+
+        <div class="rounded-3xl border border-black bg-white p-6">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dce7dc] text-sm font-bold text-[#15472d]">
+            PL
+          </div>
+          <p class="mt-4 text-2xl font-bold tracking-tight text-stone-900">24 références</p>
+          <p class="mt-1 text-xs text-stone-400">Dans votre catalogue fictif</p>
+        </div>
+
+        <div class="rounded-3xl border border-black bg-white p-6">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dce7dc] text-sm font-bold text-[#15472d]">
+            QT
+          </div>
+          <p class="mt-4 text-2xl font-bold tracking-tight text-stone-900">1280 unités</p>
+          <p class="mt-1 text-xs text-stone-400">en stock</p>
+        </div>
+
+        <div class="rounded-3xl border border-black bg-white p-6">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dce7dc] text-sm font-bold text-[#15472d]">
+            DH
+          </div>
+          <p class="mt-4 text-2xl font-bold tracking-tight text-stone-900">18 450 DH</p>
+          <p class="mt-1 text-xs text-stone-400">valeur totale</p>
+        </div>
+      </div>
+
+      <div id="weather-card"
+        class=" rounded-2xl col-span   bg-[#134532] p-6 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p id="weather-city" class="text-[11px] font-semibold uppercase  text-emerald-200/80">
+                MÉTÉO AGRICOLE · <span>SAFI</span>
+              </p>
+              <h2 id="weather-headline" class="mt-1.5 text-2xl font-bold">
+                Une belle journée pour cultiver
+              </h2>
+            </div>
+
+
+          </div>
+
+          <div class="mt-6">
+            <p id="weather-temp" class="text-5xl font-extrabold leading-none">22°C</p>
+            <p id="weather-desc" class="mt-2 text-sm text-emerald-100/90">Ensoleillé</p>
+          </div>
+
+          <div class="mt-5 flex items-center gap-5 text-sm text-emerald-100/85">
+            <span >💨 Vent <span id="weather-wind">0</span> km/h</span>
+            <span >💧 Pluie <span id="weather-rain">0</span> mm</span>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+          <span id="weather-advice" class="rounded-full bg-white/10 px-4 py-2 text-xs font-medium">
+             Arrosage normal recommandé
+          </span>
+
+          <a href="#meteo" id="weather-link" class="text-xs font-medium text-emerald-100">
+            Voir la météo →
+          </a>
+        </div>
+      </div>
+      <div id="critical-card" class="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Alertes stock critique</h2>
+
+      </div>
+
+      <div id="critical-list">
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-slate-900">Ficus lyrata</p>
+            <p class="text-xs font-medium text-rose-500 mt-0.5">3 unités restantes</p>
+          </div>
+        </div>
+
+      
+      
+
+        </div>
+      </div>
+    </div>
+
+    </section>
+    <section id="nav-inventaire"></section>
+    <section id="nav-meteo"></section>
+    <section id="nav-suivi"></section>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

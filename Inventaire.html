@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="input.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <script type="module" src="./JS/main.js" ></script>
+</head>
+
+<body class="flex">
+  <aside class="flex flex-col items-center min-h-screen p-4 w-1/6  bg-[#174c38] ">
+    <h1 class="text-3xl my-9 text-white font-bold">FloraDesk</h1>
+    <span class="text-gray-400   text-sm">ESPACE DE TRAVAIL</span>
+    <ul class="flex flex-col gap-3 w-full  ">
+      <a href="index.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Tableau de bord
+      </li></a>
+      <a href="Inventaire.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Inventaire
+      </li></a>
+      <a href="Météo.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Météo 
+      </li></a>
+      <a href="Suivi.html"><li
+        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+        Suivi
+      </li></a>
+
+    </ul>
+
+  </aside>
+
+  <main class="flex flex-col items-center w-full">
+    <section id="inventaire" class="w-full">
+
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">CATALOGUE</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Gestion de l'inventaire</h2>
+          <p class="mt-1 text-sm text-slate-500">Explorez les plantes de cette collection de démonstration.</p>
+        </div>
+        <button id="btnaddplant"
+          class="rounded-xl bg-[#184835] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white">
+          + Ajouter une plante
+        </button>
+      </div>
+      <div
+        class="rounded-2xl bg-white border border-slate-200/80 p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+
+
+
+        <input type="text" placeholder="Rechercher une plante..." id="search-input" class="">
+
+
+        <select id="filter-category"
+          class="lg:col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
+        <option value="all">Catégorie : Toutes</option>
+        <option value="Plantes d'intérieur">Plantes d'intérieur</option>
+        <option value="Aromatiques">Aromatiques</option>
+        <option value="Succulentes">Succulentes</option>
+        <option value="Plantes fleuries">Plantes fleuries</option>
+        <option value="Arbres & arbustes">Arbres arbustes</option>
+        </select>
+      </div>
+      <select id="filter-exposure"
+        class="lg:col-span-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
+        <option value="all">Exposition : Toutes</option>
+        <option value="Plein soleil">Plein soleil</option>
+        <option value="Lumière indirecte">Lumière indirecte</option>
+        <option value="Mi-ombre">Mi-ombre</option>
+      </select>
+      <select id="sort-select"
+        class="lg:col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
+        <option value="name-asc">Nom A-Z</option>
+        <option value="name-desc">Nom Z-A</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="qty-asc">Quantité croissante</option>
+        <option value="qty-desc">Quantité décroissante</option>
+      </select>
+
+      <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full gap-4">
+
+
+        <div id="empty-state" class=" rounded-2xl bg-white border border-slate-200/80 p-8 text-center">
+          <p class="text-sm font-semibold text-slate-800">Aucune plante trouvée</p>
+          <p class="mt-1 text-xs text-slate-500">Essayez de modifier votre recherche ou vos filtres.</p>
+
+
+        </div>
+      </div>
+
+
+
+
+
+    </section>
+
+  </main>
+  <footer></footer>
+</body>
+
+</html>
