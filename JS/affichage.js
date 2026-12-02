@@ -74,3 +74,10 @@ const cart = document.createElement("div");
     });
 
 }
+
+const btnaddplant = document.getElementById("btnaddplant")
+const addplantmodal = document.getElementById("addplantmodal")
+
+btnaddplant.addEventListener("click",(e)=>{
+addplantmodal.showModal()
+})
