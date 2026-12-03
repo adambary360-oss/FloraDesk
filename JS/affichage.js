@@ -1,15 +1,22 @@
 
 import { getPlantsData } from "./api.js";
+import { getStorege, setStorage } from "./storege.js";
 
+let plants = getStorege() || [];
+affichageplante()
+form()
 export async function affichageplante() {
-    const cataloge = document.getElementById("plants-grid")
-    const data = await getPlantsData()
-
-    if (!cataloge || !data) {console.log("WALLO");};
+  const cataloge = document.getElementById("plants-grid")
+  if (plants.length === 0) {    
+     plants =await getPlantsData();
+    console.log(plants,"fetsh");};
+    console.log("data");
+    
+  
+  if (cataloge || plants)
     cataloge.innerHTML = ""
-    const plants = await data.plants
-    plants.forEach(plant => {
-const cart = document.createElement("div");
+  plants.forEach(plant => {
+    const cart = document.createElement("div");
     cart.className =
       "rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between";
 
@@ -19,7 +26,7 @@ const cart = document.createElement("div");
       : "";
 
     const imageSrc =
-      plant.image ;
+      plant.image;
 
     cart.innerHTML = `
       <div>
@@ -70,14 +77,80 @@ const cart = document.createElement("div");
       </div>
           `;
 
-    cataloge.appendChild(cart);        
-    });
+    cataloge.appendChild(cart);
+  });
 
 }
-
+function form(){
 const btnaddplant = document.getElementById("btnaddplant")
-const addplantmodal = document.getElementById("addplantmodal")
+console.log(btnaddplant);
 
-btnaddplant.addEventListener("click",(e)=>{
-addplantmodal.showModal()
-})
+const frombox = document.getElementById("formbox")
+const addplantmodal = document.getElementById("addplantmodal")
+const closemodalbtn = document.getElementById("closemodale")
+
+
+const nameInput = document.getElementById("plant-name");
+const scientificInput = document.getElementById("plant-scientific");
+const categorySelect = document.getElementById("plant-category");
+const expositionSelect = document.getElementById("plant-exposition");
+const wateringSelect = document.getElementById("plant-watering");
+const priceInput = document.getElementById("plant-price");
+const quantityInput = document.getElementById("plant-quantity");
+const imageInput = document.getElementById("plant-image");
+if (btnaddplant) {
+  
+
+  btnaddplant.addEventListener("click", (e) => {
+    addplantmodal.showModal()
+  })
+  closemodalbtn.addEventListener("click", (e) => {
+    addplantmodal.close()
+  })
+  addplantmodal.addEventListener("click", (e) => {
+    if (e.target === addplantmodal) {
+      addplantmodal.close()
+    }
+  })
+  frombox.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+  addplantmodal.addEventListener("submit", (e) => {
+    e.preventDefault()
+    const name = nameInput.value.trim();
+    const scientificName = scientificInput.value.trim();
+    const category = categorySelect.value;
+    const exposition = expositionSelect.value;
+    const watering = wateringSelect.value;
+    const price = Number(priceInput.value);
+    const quantity = Number(quantityInput.value);
+    const image = imageInput.value.trim();
+    getStorege()
+      let existe = false
+    plants.forEach(plant => {
+      if(plant.name === name){existe = true};
+    });
+      if (existe) {
+    alert("Cette plante existe déjà dans l'inventaire !");
+    return
+  };
+  const defoltimg = "./leaf.png" 
+    const item = {
+      "id": Date.now(),
+      "name": name,
+      "scientificName": scientificName,
+      "category": category,
+      "exposition": exposition,
+      "watering": watering,
+      "quantity": quantity,
+      "price": price,
+      "image": image || defoltimg
+    }
+    console.log(item);
+    plants.push(item)
+    setStorage(plants)
+    affichageplante()
+  }
+  )
+}
+}

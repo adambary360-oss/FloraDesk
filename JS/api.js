@@ -1,3 +1,4 @@
+import { setStorage } from "./storege.js";
 export async function getPlantsData() {
   try {
     const response = await fetch("data/data.json");
@@ -6,12 +7,13 @@ export async function getPlantsData() {
     }
 
     const data = await response.json();
-    console.log(data);
-    return data;
+    let plants = data.plants 
+    setStorage(plants)
   } catch (error) {
     console.error("Erreur chargement données :", error.message);
   }
 }
+
 
 export async function getWeather(city) {
     console.log(city);
@@ -24,6 +26,7 @@ export async function getWeather(city) {
     console.log(data);
     
     const current = data.current_condition[0];
+console.log(data);
 
 console.log({
     temp: current.temp_C,            
