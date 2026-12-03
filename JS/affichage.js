@@ -99,7 +99,7 @@ const priceInput = document.getElementById("plant-price");
 const quantityInput = document.getElementById("plant-quantity");
 const imageInput = document.getElementById("plant-image");
 if (btnaddplant) {
-  
+   
 
   btnaddplant.addEventListener("click", (e) => {
     addplantmodal.showModal()
