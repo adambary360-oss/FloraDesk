@@ -1,19 +1,21 @@
 
 import { getPlantsData } from "./api.js";
+import { modifier } from "./modification.js";
 import { getStorege, setStorage } from "./storege.js";
 
+const cataloge = document.getElementById("plants-grid")
+
 let plants = getStorege() || [];
-affichageplante()
+affichageplante(cataloge)
 form()
-export async function affichageplante() {
-  const cataloge = document.getElementById("plants-grid")
+export async function affichageplante(cataloge) {
   if (plants.length === 0) {    
      plants =await getPlantsData();
     console.log(plants,"fetsh");};
     console.log("data");
     
   
-  if (cataloge || plants)
+  if (!cataloge || !plants)return;
     cataloge.innerHTML = ""
   plants.forEach(plant => {
     const cart = document.createElement("div");
@@ -25,8 +27,7 @@ export async function affichageplante() {
       ? `<span class="rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-500">Stock critique</span>`
       : "";
 
-    const imageSrc =
-      plant.image;
+    const imageSrc = plant.image;
 
     cart.innerHTML = `
       <div>
@@ -83,7 +84,6 @@ export async function affichageplante() {
 }
 function form(){
 const btnaddplant = document.getElementById("btnaddplant")
-console.log(btnaddplant);
 
 const frombox = document.getElementById("formbox")
 const addplantmodal = document.getElementById("addplantmodal")
@@ -149,8 +149,9 @@ if (btnaddplant) {
     console.log(item);
     plants.push(item)
     setStorage(plants)
-    affichageplante()
+    affichageplante(cataloge)
   }
   )
 }
 }
+modifier(cataloge,plants)
