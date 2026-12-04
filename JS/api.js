@@ -9,36 +9,46 @@ export async function getPlantsData() {
     const data = await response.json();
     let plants = data.plants 
     setStorage(plants)
+    return plants
   } catch (error) {
     console.error("Erreur chargement données :", error.message);
   }
 }
 
 
-export async function getWeather(city) {
-    console.log(city);
-    
-  try {
-    const res = await fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1`);
-    if (!res.ok) throw new Error("Ville introuvable");
 
-    const data = await res.json();
-    console.log(data);
-    
-    const current = data.current_condition[0];
-console.log(data);
+export async function getWeatherByCity(name) {
+  const geoRes = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=fr&format=json`
+  );
+  const geo = await geoRes.json();
+  const city = geo.results?.[0];
+  if (!city) throw new Error("Ville introuvable");
 
-console.log({
-    temp: current.temp_C,            
-    wind: current.windspeedKmph,      
-    rain: current.precipMM,           
-    desc: current.weatherDesc[0].value 
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}` +
+    `&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=auto`
+  );
+  if (!res.ok) throw new Error("Météo indisponible");
+  const data = await res.json();
+  const c = data.current;
+console.log({    city: city.name,         
+    country: city.country,   
+    population: city.population,
+    timezone: city.timezone,
+    temp: Math.round(c.temperature_2m),
+    wind: Math.round(c.wind_speed_10m),
+    rain: c.precipitation,
+    code: c.weather_code,});
+
+  return {
+    city: city.name,         
+    country: city.country,   
+    population: city.population,
+    timezone: city.timezone,
+    temp: Math.round(c.temperature_2m),
+    wind: Math.round(c.wind_speed_10m),
+    rain: c.precipitation,
+    code: c.weather_code,
+  };
 }
-);
-
-  }
-   catch (err) {
-    console.error(err.message);
-  }
-}
-

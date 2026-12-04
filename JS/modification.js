@@ -1,34 +1,31 @@
 import { affichageplante } from "./affichage.js";
 import { setStorage } from "./storege.js";
-
-
 export function modifier(cataloge, plants) {
-if (!cataloge) {
-    return
-}
-cataloge.addEventListener("click", (e) => {
-
-    const editBtn = e.target.closest('button[data-action="edit"]');
-    console.log(editBtn);
-    
-    if (!editBtn) return;
-const frombox        = document.getElementById("editformbox");
-const editplantmodal = document.getElementById("editplantmodal");
-const formedit = document.getElementById("edit-plant-form")
-const closemodalbtn  = document.getElementById("closeeditmodale");
-const nameInput       = document.getElementById("edit-plant-name");
-const scientificInput = document.getElementById("edit-plant-scientific");
-const categorySelect  = document.getElementById("edit-plant-category");
-const expositionSelect= document.getElementById("edit-plant-exposition");
-const wateringSelect  = document.getElementById("edit-plant-watering");
-const priceInput      = document.getElementById("edit-plant-price");
-const quantityInput   = document.getElementById("edit-plant-quantity");
-const imageInput      = document.getElementById("edit-plant-image");
-
-      editplantmodal.showModal()
-      
-      
-      editBtn.addEventListener("click", (e) => {
+    if (!cataloge) {
+        return
+    }
+    cataloge.addEventListener("click", (e) => {
+        
+        const editBtn = e.target.closest('button[data-action="edit"]');
+        console.log(editBtn);
+        
+        if (!editBtn) return;
+        const frombox        = document.getElementById("editformbox");
+        const editplantmodal = document.getElementById("editplantmodal");
+        const closemodalbtn  = document.getElementById("closeeditmodale");
+        const nameInput       = document.getElementById("edit-plant-name");
+        const scientificInput = document.getElementById("edit-plant-scientific");
+        const categorySelect  = document.getElementById("edit-plant-category");
+        const expositionSelect= document.getElementById("edit-plant-exposition");
+        const wateringSelect  = document.getElementById("edit-plant-watering");
+        const priceInput      = document.getElementById("edit-plant-price");
+        const quantityInput   = document.getElementById("edit-plant-quantity");
+        const imageInput      = document.getElementById("edit-plant-image");
+        
+        editplantmodal.showModal()
+        
+        
+        editBtn.addEventListener("click", (e) => {
         })
         closemodalbtn.addEventListener("click", (e) => {
             editplantmodal.close()
@@ -72,5 +69,25 @@ const imageInput      = document.getElementById("edit-plant-image");
         })
         
         
+    })
+}
+export function Supprimer(cataloge, plants) {
+    
+    if (!cataloge) {
+        return
+    }
+    cataloge.addEventListener("click", (e) => {
+        
+        const suprimerbtn = e.target.closest('button[data-action="delete"]');
+        console.log(suprimerbtn);
+        
+        if (!suprimerbtn) return;
+        const id = suprimerbtn.dataset.id
+        
+        const index = plants.findIndex((p) => p.id === id);  
+        
+        plants.splice(index,1)
+        setStorage(plants); 
+        affichageplante(cataloge);
     })
 }
