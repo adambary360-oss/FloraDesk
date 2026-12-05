@@ -1,4 +1,5 @@
-import { setStorage } from "./storege.js";
+import { getStorege, setStorage } from "./storege.js";
+
 export async function getPlantsData() {
   try {
     const response = await fetch("data/data.json");
@@ -7,7 +8,10 @@ export async function getPlantsData() {
     }
 
     const data = await response.json();
-    let plants = data.plants 
+    let plants = getStorege()
+if (!plants) {
+  plants = data.plants 
+}    
     setStorage(plants)
     return plants
   } catch (error) {

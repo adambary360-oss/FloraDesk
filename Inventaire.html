@@ -34,13 +34,6 @@
           Météo
         </li>
       </a>
-      <a href="Suivi.html">
-        <li
-          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
-          Suivi
-        </li>
-      </a>
-
     </ul>
 
   </aside>
@@ -151,7 +144,7 @@
               <label for="plant-image" class="mb-1 block text-xs font-semibold text-slate-700">
                 Image (URL)
               </label>
-              <input type="url" id="plant-image" name="image" placeholder="https://images.unsplash.com/..."
+              <input id="plant-image" name="image" placeholder="https://images.unsplash.com/..."
                 class="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none" />
             </div>
 
@@ -176,14 +169,13 @@
     </div>
 
     <form id="edit-plant-form" class="space-y-4 p-6">
-      <input type="hidden" id="edit-plant-id" name="id" />
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label for="edit-plant-name" class="mb-1 block text-xs font-semibold text-slate-700">
             Nom commun *
           </label>
-          <input type="text" id="edit-plant-name" name="name" placeholder="Ex: Jasmin Blanc"
+          <input  id="edit-plant-name" name="name" placeholder="Ex: Jasmin Blanc"
             class="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none" />
         </div>
 
@@ -191,7 +183,7 @@
           <label for="edit-plant-scientific" class="mb-1 block text-xs font-semibold text-slate-700">
             Nom scientifique *
           </label>
-          <input type="text" id="edit-plant-scientific" name="scientificName" 
+          <input  id="edit-plant-scientific" name="scientificName" 
             placeholder="Ex: Jasminum officinale"
             class="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs italic text-slate-900 focus:outline-none" />
         </div>
@@ -265,8 +257,8 @@
         <label for="edit-plant-image" class="mb-1 block text-xs font-semibold text-slate-700">
           Image (URL)
         </label>
-        <input type="url" id="edit-plant-image" name="image" placeholder="https://images.unsplash.com/..."
-          class="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none" />
+        <input id="edit-plant-image" name="image" placeholder="https://images.unsplash.com/..."
+          class="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 " />
       </div>
 
       <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
@@ -288,27 +280,28 @@
 
 
 
-        <input type="text" placeholder="Rechercher une plante..." id="search-input" class="">
+        <input  placeholder="Rechercher une plante..." id="search-input" class="">
 
 
-        <select id="filter-category"
+        <select id="filtercategory"
           class="lg:col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
-          <option value="all">Catégorie : Toutes</option>
-          <option value="Plantes d'intérieur">Plantes d'intérieur</option>
-          <option value="Aromatiques">Aromatiques</option>
-          <option value="Succulentes">Succulentes</option>
-          <option value="Plantes fleuries">Plantes fleuries</option>
+          <option >Catégorie : Toutes</option>
+          <option value="Plante d'intérieur">Plantes d'intérieur</option>
+          <option value="Aromatique">Aromatiques</option>
+          <option value="Succulente">Succulentes</option>
+          <option value="Arbre fruitier">Plantes fleuries</option>
           <option value="Arbres & arbustes">Arbres arbustes</option>
         </select>
       </div>
-      <select id="filter-exposure"
+      <select id="filterexposure"
         class="lg:col-span-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
-        <option value="all">Exposition : Toutes</option>
+        <option>Exposition : Toutes</option>
         <option value="Plein soleil">Plein soleil</option>
         <option value="Lumière indirecte">Lumière indirecte</option>
         <option value="Mi-ombre">Mi-ombre</option>
+        <option value="Ombre">Ombre</option>
       </select>
-      <select id="sort-select"
+      <select id="sortselect"
         class="lg:col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-slate-700 outline-none">
         <option value="name-asc">Nom A-Z</option>
         <option value="name-desc">Nom Z-A</option>

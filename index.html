@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <link rel="stylesheet" href="input.css">
-  
-  <script type="module" src="./JS/main.js" ></script>
+
+  <script type="module" src="./JS/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
@@ -16,22 +16,24 @@
     <h1 class="text-3xl my-9 text-white font-bold">FloraDesk</h1>
     <span class="text-gray-400   text-sm">ESPACE DE TRAVAIL</span>
     <ul class="flex flex-col gap-3 w-full  ">
-      <a href="index.html"><li
-        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
-        Tableau de bord
-      </li></a>
-      <a href="Inventaire.html"><li
-        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
-        Inventaire
-      </li></a>
-      <a href="Météo.html"><li
-        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
-        Météo 
-      </li></a>
-      <a href="Suivi.html"><li
-        class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
-        Suivi
-      </li></a>
+      <a href="index.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Tableau de bord
+        </li>
+      </a>
+      <a href="Inventaire.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Inventaire
+        </li>
+      </a>
+      <a href="Météo.html">
+        <li
+          class="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 text-left text-sm font-semibold text-emerald-50/85 transition hover:bg-white/10 hover:text-white">
+          Météo
+        </li>
+      </a>
 
     </ul>
 
@@ -74,47 +76,31 @@
         </div>
       </div>
 
-<div id="weather-card" class="rounded-2xl bg-gradient-to-br from-[#1d5c43] via-[#134532] to-[#0b291e] p-6 text-white">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p id="weather-city-label" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200/80">CONDITIONS ACTUELLES · SAFI</p>
-                <p id="weather-temp" class="mt-4 text-4xl sm:text-5xl font-extrabold leading-none">21°C</p>
-                <p id="weather-desc" class="mt-2.5 text-base font-semibold text-white">Couvert</p>
-              </div>
+      
+      <div id="critical-card"
+        class="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <h2 class="text-lg font-bold text-slate-900">Alertes stock critique</h2>
 
-              <span id="weather-icon" class="text-xl text-amber-200">☁️</span>
-            </div>
-
-            <div class="mt-6 flex flex-wrap items-center gap-5 text-xs sm:text-sm text-emerald-100/85">
-              <span id="weather-wind">💨 Vent 3 km/h</span>
-              <span id="weather-rain">💧 Pluie 0.0 mm</span>
-            </div>
-          </div>
-      <div id="critical-card" class="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <h2 class="text-lg font-bold text-slate-900">Alertes stock critique</h2>
-
-      </div>
-
-      <div id="critical-list">
-        <div class="py-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-sm font-semibold text-slate-900">Ficus lyrata</p>
-            <p class="text-xs font-medium text-rose-500 mt-0.5">3 unités restantes</p>
-          </div>
         </div>
 
-      
-      
+        <div id="critical-list">
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Ficus lyrata</p>
+              <p class="text-xs font-medium text-rose-500 mt-0.5">3 unités restantes</p>
+            </div>
+          </div>
+
+
+
 
         </div>
       </div>
-    </div>
+      </div>
 
     </section>
-    <section id="nav-inventaire"></section>
-    <section id="nav-meteo"></section>
-    <section id="nav-suivi"></section>
+
   </main>
   <footer></footer>
 </body>

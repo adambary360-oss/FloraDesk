@@ -63,7 +63,7 @@ export function modifier(cataloge, plants) {
             const index = plants.findIndex((p) => p.id === id);  
             plants[index] = p
             setStorage(plants);
-            affichageplante(cataloge);
+affichageplante(cataloge,plants)
             editplantmodal.close()
             
         })
@@ -88,6 +88,6 @@ export function Supprimer(cataloge, plants) {
         
         plants.splice(index,1)
         setStorage(plants); 
-        affichageplante(cataloge);
+affichageplante(cataloge,plants)
     })
 }
