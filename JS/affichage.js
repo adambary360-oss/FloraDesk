@@ -1,22 +1,22 @@
 
-import { getPlantsData ,getWeatherByCity} from "./api.js";
-import { getStorege, setStorage , getCity , setCity } from "./storege.js";
+import { getPlantsData, getWeatherByCity } from "./api.js";
+import { getStorege, setStorage, getCity, setCity } from "./storege.js";
 
-function plantsrender(plants,cataloge) {
-  if (!cataloge || !plants)return;
+function plantsrender(plants, cataloge) {
+  if (!cataloge || !plants) return;
   cataloge.innerHTML = ""
   plants.forEach(plant => {
     const cart = document.createElement("div");
     cart.className =
-    "rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between";
-    
+      "rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between";
+
     const isCritical = Number(plant.quantite) <= 5;
     const criticalBadge = isCritical
-    ? `<span class="rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-500">Stock critique</span>`
-    : "";
-    
+      ? `<span class="rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-500">Stock critique</span>`
+      : "";
+
     const imageSrc = plant.image;
-    
+
     cart.innerHTML = `
     <div>
     <img
@@ -65,184 +65,147 @@ function plantsrender(plants,cataloge) {
         </div>
         </div>
         `;
-        
-        cataloge.appendChild(cart);
-      });
-    }
-    export async function affichageplante(cataloge,plants) {
-      if (plants.length === 0) {    
-        plants =await getPlantsData();
-        console.log(plants,"fetsh");};
-        console.log("data");
-        plantsrender(plants,cataloge)
-        
-        
-        
-      }
-    export function form(plants,cataloge){
-        const btnaddplant = document.getElementById("btnaddplant")  
-        const frombox = document.getElementById("formbox")
-        const addplantmodal = document.getElementById("addplantmodal")
-        const closemodalbtn = document.getElementById("closemodale")
-        const nameInput = document.getElementById("plant-name");
-        const scientificInput = document.getElementById("plant-scientific");
-        const categorySelect = document.getElementById("plant-category");
-        const expositionSelect = document.getElementById("plant-exposition");
-        const wateringSelect = document.getElementById("plant-watering");
-        const priceInput = document.getElementById("plant-price");
-        const quantityInput = document.getElementById("plant-quantity");
-        const imageInput = document.getElementById("plant-image");
-        if (btnaddplant) {
-          
-          
-          btnaddplant.addEventListener("click", (e) => {
-            addplantmodal.showModal()
-          })
-  closemodalbtn.addEventListener("click", (e) => {
-    addplantmodal.close()
-  })
-  addplantmodal.addEventListener("click", (e) => {
-    if (e.target === addplantmodal) {
-      addplantmodal.close()
-    }
-  })
-  frombox.addEventListener("click", (e) => {
-    e.stopPropagation();
-  });
-  addplantmodal.addEventListener("submit", (e) => {
-    e.preventDefault()
-    const name = nameInput.value.trim();
-    const scientificName = scientificInput.value.trim();
-    const category = categorySelect.value;
-    const exposition = expositionSelect.value;
-    const watering = wateringSelect.value;
-    const price = Number(priceInput.value);
-    const quantity = Number(quantityInput.value);
-    const image = imageInput.value.trim();
-    const RULES = {
-  name: /^[A-Za-zÀ-ÿ\s'-]{2,50}$/,
-  scientificName: /^[A-Z][a-zà-ÿ]+\s[a-zà-ÿ]+$/,
-  category: /^\S/,
-   exposition: /^\S/
-   , watering: /^\S/,
-  price: /^\d+(\.\d{1,2})?$/,
-  quantity: /^\d+$/,
-  image: /^(https?:\/\/\S+)?$/i,
-};
-if (!RULES.name.test(name)) {
-  alert("le nom est faux")
-return
-};
-if (!RULES.scientificName.test(scientificName)) {
-  alert("le scientificName est faux")
-return
-  
-};
-if (!RULES.category.test(category)) {
-  alert("le category est faux")
-return
-};
-if (!RULES.exposition.test(exposition)) {
-  alert("le exposition est faux")
-return
-};
-if (!RULES.watering.test(watering)) {
-  alert("le watering est faux")
-return
-};
-if (!RULES.price.test(price)) {
-  alert("le price est faux")
-return
-};
-if (!RULES.quantity.test(quantity)) {
-  alert("le quantity est faux")
-return
-};
-if (!RULES.image.test(image)) {
-  alert("le image est faux")
-return
-};
 
-    getStorege()
-    let existe = false
-    plants.forEach(plant => {
-      if(plant.name === name){existe = true};
-    });
-    if (existe) {
-      alert("Cette plante existe déjà dans l'inventaire !");
-      return
-    };
-    const defoltimg = "./leaf.png" 
-    const item = {
-      "id": Date.now(),
-      "name": name,
-      "scientificName": scientificName,
-      "category": category,
-      "exposition": exposition,
-      "watering": watering,
-      "quantity": quantity,
-      "price": price,
-      "image": image || defoltimg
-    }
-    console.log(item);
-    plants.push(item)
-    setStorage(plants)
-    affichageplante(plants,cataloge)
-  }
-)
+    cataloge.appendChild(cart);
+  });
 }
+export async function affichageplante(cataloge, plants) {
+  if (plants.length === 0) {plants = await getPlantsData();};
+  plantsrender(plants, cataloge)
+
+
+
 }
-export function Rechercher (plants,cataloge) {
-  let searchTimer = null;
-  const searchInput = document.getElementById("search-input");
-  
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      clearTimeout(searchTimer);
-      const q = e.target.value.trim();
-      
-      if (!q) {
-        plantsrender(plants, cataloge);
-        return;
+export function form(plants, cataloge) {
+  const btnaddplant = document.getElementById("btnaddplant")
+  const frombox = document.getElementById("formbox")
+  const addplantmodal = document.getElementById("addplantmodal")
+  const closemodalbtn = document.getElementById("closemodale")
+  const nameInput = document.getElementById("plant-name");
+  const scientificInput = document.getElementById("plant-scientific");
+  const categorySelect = document.getElementById("plant-category");
+  const expositionSelect = document.getElementById("plant-exposition");
+  const wateringSelect = document.getElementById("plant-watering");
+  const priceInput = document.getElementById("plant-price");
+  const quantityInput = document.getElementById("plant-quantity");
+  const imageInput = document.getElementById("plant-image");
+  if (btnaddplant) {
+
+
+    btnaddplant.addEventListener("click", (e) => {
+      addplantmodal.showModal()
+    })
+    closemodalbtn.addEventListener("click", (e) => {
+      addplantmodal.close()
+    })
+    addplantmodal.addEventListener("click", (e) => {
+      if (e.target === addplantmodal) {
+        addplantmodal.close()
       }
-      
-      searchTimer = setTimeout(() => {
-        const needle = q.toLowerCase();
-        const found = plants.filter(p =>
-          (p.name || "").toLowerCase().includes(needle) ||
-          (p.scientificName || "").toLowerCase().includes(needle)
-        );
-        
-        if (!found.length) {
-          cataloge.innerHTML = `<p class="col-span-full py-10 text-center text-sm text-slate-400">
-          Aucune plante trouvée pour « ${q} »
-          </p>`;
-          return;
-        }
-        
-        plantsrender(found, cataloge);
-      }, 250);
+    })
+    frombox.addEventListener("click", (e) => {
+      e.stopPropagation();
     });
+    addplantmodal.addEventListener("submit", (e) => {
+      e.preventDefault()
+      const name = nameInput.value.trim();
+      const scientificName = scientificInput.value.trim();
+      const category = categorySelect.value;
+      const exposition = expositionSelect.value;
+      const watering = wateringSelect.value;
+      const price = Number(priceInput.value);
+      const quantity = Number(quantityInput.value);
+      const image = imageInput.value.trim();
+      const RULES = {
+        name: /^[A-Za-zÀ-ÿ\s'-]{2,50}$/,
+        scientificName: /^[A-Z][a-zà-ÿ]+\s[a-zà-ÿ]+$/,
+        category: /^\S/,
+        exposition: /^\S/
+        , watering: /^\S/,
+        price: /^\d+(\.\d{1,2})?$/,
+        quantity: /^\d+$/,
+        image: /^(https?:\/\/\S+)?$/i,
+      };
+      if (!RULES.name.test(name)) {
+        alert("le nom est faux")
+        return
+      };
+      if (!RULES.scientificName.test(scientificName)) {
+        alert("le scientificName est faux")
+        return
+
+      };
+      if (!RULES.category.test(category)) {
+        alert("le category est faux")
+        return
+      };
+      if (!RULES.exposition.test(exposition)) {
+        alert("le exposition est faux")
+        return
+      };
+      if (!RULES.watering.test(watering)) {
+        alert("le watering est faux")
+        return
+      };
+      if (!RULES.price.test(price)) {
+        alert("le price est faux")
+        return
+      };
+      if (!RULES.quantity.test(quantity)) {
+        alert("le quantity est faux")
+        return
+      };
+      if (!RULES.image.test(image)) {
+        alert("le image est faux")
+        return
+      };
+
+      getStorege()
+      let existe = false
+      plants.forEach(plant => {
+        if (plant.name === name) { existe = true };
+      });
+      if (existe) {
+        alert("Cette plante existe déjà dans l'inventaire !");
+        return
+      };
+      const defoltimg = "./leaf.png"
+      const item = {
+        "id": Date.now(),
+        "name": name,
+        "scientificName": scientificName,
+        "category": category,
+        "exposition": exposition,
+        "watering": watering,
+        "quantity": quantity,
+        "price": price,
+        "image": image || defoltimg
+      }
+      console.log(item);
+      plants.push(item)
+      setStorage(plants)
+affichageplante(cataloge, plants);
+addplantmodal.close();    }
+    )
   }
-  
 }
 export async function affichagedemeteo() {
   const section = document.getElementById("nav-meteo");
-  if (!section) return; 
-  const citySelect= document.getElementById("city-select");
-  const loadingEl= document.getElementById("weather-loading");
+  if (!section) return;
+  const citySelect = document.getElementById("city-select");
+  const loadingEl = document.getElementById("weather-loading");
   const errorEl = document.getElementById("weather-error");
   const cardEl = document.getElementById("weather-card");
   const cityLabelEl = document.getElementById("weather-city-label");
   const tempEl = document.getElementById("weather-temp");
-  const descEl= document.getElementById("weather-desc");
+  const descEl = document.getElementById("weather-desc");
   const iconEl = document.getElementById("weather-icon");
-  const windEl= document.getElementById("weather-wind");
-  const rainEl= document.getElementById("weather-rain");
+  const windEl = document.getElementById("weather-wind");
+  const rainEl = document.getElementById("weather-rain");
   if (!citySelect || !loadingEl || !errorEl || !cardEl) return;
   async function load(city) {
     if (!city) return;
-  
+
     setCity(city);
     setState("loading");
 
@@ -293,20 +256,20 @@ export async function affichagedemeteo() {
     const [desc, icon] = WEATHER[w.code] || ["Conditions inconnues", "🌡️"];
 
     cityLabelEl.textContent = `CONDITIONS ACTUELLES · ${w.city.toUpperCase()}`;
-    tempEl.textContent= `${w.temp}°C`;
-    descEl.textContent= desc;
-    iconEl.textContent= icon;
-    windEl.textContent= `💨 Vent ${w.wind} km/h`;
-    rainEl.textContent= `💧 Pluie ${Number(w.rain).toFixed(1)} mm`;
+    tempEl.textContent = `${w.temp}°C`;
+    descEl.textContent = desc;
+    iconEl.textContent = icon;
+    windEl.textContent = `💨 Vent ${w.wind} km/h`;
+    rainEl.textContent = `💧 Pluie ${Number(w.rain).toFixed(1)} mm`;
 
     setState("ready");
   }
 
   let city = getCity() || "safi"
-  
+
   load(city)
 
-citySelect.addEventListener("change", () => load(citySelect.value));
+  citySelect.addEventListener("change", () => load(citySelect.value));
 
   document.getElementById("btn-state-loading")?.addEventListener("click", () => setState("loading"));
   document.getElementById("btn-state-error")?.addEventListener("click", () => setState("error"));
@@ -314,32 +277,100 @@ citySelect.addEventListener("change", () => load(citySelect.value));
 
 
 }
-export async function filtrage (plants,cataloge){
-  const filtercategory = document.getElementById("filtercategory")
-  const filterexposure = document.getElementById("filterexposure")
-  const sortselect = document.getElementById("sortselect")
-  console.log(filtercategory,filterexposure,sortselect);
-  console.log(plants);
-  
-  if (!sortselect) {return};
-  filtercategory.addEventListener("change",()=>{
-    const valuefiltercategory = filtercategory.value
-    console.log(valuefiltercategory); 
- let plantsfilter = plants.filter((plant)=>{
-  if(plant.category === valuefiltercategory) {
-  return plants}
-})
-  affichageplante(cataloge,plantsfilter)
+export async function filtrage(plants, cataloge) {
+  const filtercategory = document.getElementById("filtercategory");
+  const sortselect = document.getElementById("sortselect");
+  if (!sortselect || !filtercategory || !cataloge) return;
 
+  function update() {
+    const category = filtercategory.value;
+    const sort = sortselect.value;
+    const source = [...plants];
+console.log(category);
+
+    const list = category ? source.filter((plant) => plant.category === category): [...source];
+
+      if (sort === "name-desc") {
+      list.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sort === "price-asc") {
+      list.sort((a, b) => Number(a.price) - Number(b.price));
+    } else if (sort === "price-desc") {
+      list.sort((a, b) => Number(b.price) - Number(a.price));
+    } else if (sort === "qty-asc") {
+      list.sort((a, b) => Number(a.quantity) - Number(b.quantity));
+    } else if (sort === "qty-desc") {
+      list.sort((a, b) => Number(b.quantity) - Number(a.quantity));
+    } else {
+      list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    
+    affichageplante(cataloge, list);
+  }
+
+  filtercategory.addEventListener("change", update);
+  sortselect.addEventListener("change", update);
 }
+export function filtragerecherch(plants, cataloge) {
+  const searchInput = document.getElementById("search-input");
+  const filtercategory = document.getElementById("filtercategory");
+  const sortselect = document.getElementById("sortselect");
 
-  )
-  sortselect.addEventListener("change", ()=>{
-    const valuesortselect =  sortselect.value
-    const plantsfilrter = plants.filter((plant)=>{plant.category = valuesortselect})
-    console.log(plantsfilrter);
+  if (!cataloge) return;
 
-  })
-  
+  let timer = null;
 
+  function all() {
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    const category = filtercategory?.value || "";
+    const sort = sortselect?.value || "name-asc";
+
+    let list = [...plants];
+
+    if (category) {
+      list = list.filter((plant) => plant.category === category);
+    }
+
+    if (query) {
+      list = list.filter(
+        (plant) =>
+          (plant.name || "").toLowerCase().includes(query) ||
+          (plant.scientificName || "").toLowerCase().includes(query)
+      );
+    }
+
+    if (sort === "name-desc") {
+      list.sort((a, b) =>
+        b.name.localeCompare(a.name, "fr", { sensitivity: "base" })
+      );
+    } else if (sort === "price-asc") {
+      list.sort((a, b) => Number(a.price) - Number(b.price));
+    } else if (sort === "price-desc") {
+      list.sort((a, b) => Number(b.price) - Number(a.price));
+    } else if (sort === "qty-asc") {
+      list.sort((a, b) => Number(a.quantity) - Number(b.quantity));
+    } else if (sort === "qty-desc") {
+      list.sort((a, b) => Number(b.quantity) - Number(a.quantity));
+    } else {
+      list.sort((a, b) =>
+        a.name.localeCompare(b.name, "fr", { sensitivity: "base" })
+      );
+    }
+
+    if (!list.length) {
+      cataloge.innerHTML = `<p class="col-span-full py-10 text-center text-sm text-slate-400">
+        Aucune plante trouvée
+      </p>`;
+      return;
+    }
+
+    plantsrender(list, cataloge);
+  }
+
+  filtercategory?.addEventListener("change", all);
+  sortselect?.addEventListener("change", all);
+
+  searchInput?.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(all, 200);
+  });
 }
