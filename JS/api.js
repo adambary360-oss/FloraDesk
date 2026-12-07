@@ -37,7 +37,7 @@ export async function getWeatherByCity(name) {
   const data = await res.json();
   const c = data.current;
 console.log({
-      city: city.name,         
+    city: city.name,         
     country: city.country,   
     population: city.population,
     timezone: city.timezone,

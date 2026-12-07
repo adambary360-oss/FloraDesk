@@ -1,23 +1,23 @@
 
 
 
-export function renderDashboard(plants) {
-  const section = document.getElementById("nav-dashboard");
-  const refsEl = document.getElementById("kpi-references");
-  const unitsEl = document.getElementById("kpi-units");
-  const valueEl = document.getElementById("kpi-value");
-  const listEl = document.getElementById("critical-list");
-  const emptyEl = document.getElementById("critical-empty");
+export  function renderDashboard(plants) {
+  const section  = document.getElementById("nav-dashboard");
+  const refsEl   = document.getElementById("kpi-references");
+  const unitsEl  = document.getElementById("kpi-units");
+  const valueEl  = document.getElementById("kpi-value");
+  const listEl   = document.getElementById("critical-list");
+  const emptyEl  = document.getElementById("critical-empty");
 
-  if (!section) return;
+  if (!section || !refsEl || !unitsEl || !valueEl || !listEl) return;
 
 
 
 
   const kpis = plants.reduce((acc, p) => {
-    const qty = Number(p.quantity) || 0;
+    const qty   = Number(p.quantity) || 0;
     const price = Number(p.price) || 0;
-    acc.refs += 1;
+    acc.refs  += 1;
     acc.units += qty;
     acc.value += price * qty;
     return acc;
@@ -25,7 +25,7 @@ export function renderDashboard(plants) {
 
   const critical = plants.filter(p => (Number(p.quantity) || 0) <= 5);
 
-  refsEl.textContent = `${kpis.refs} références`;
+  refsEl.textContent  = `${kpis.refs} références`;
   unitsEl.textContent = `${kpis.units} unités`;
   valueEl.textContent = `${kpis.value} DH`;
 
@@ -36,15 +36,15 @@ export function renderDashboard(plants) {
     msg.className = "py-6 text-center text-sm text-slate-400";
     msg.textContent = "Aucune plante dans l'inventaire.";
     listEl.append(msg);
-    emptyEl.classList.add("hidden");
+    emptyEl?.classList.add("hidden");
     return;
   }
 
   if (critical.length === 0) {
-    emptyEl.classList.remove("hidden");
-    return;
+    emptyEl?.classList.remove("hidden");
+    return;   
   }
-  emptyEl.classList.add("hidden");
+  emptyEl?.classList.add("hidden");
 
   for (const p of critical) {
     const row = document.createElement("div");
