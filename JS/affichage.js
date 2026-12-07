@@ -350,7 +350,7 @@ const WEATHER = {
     cardEl.classList.toggle("hidden", state !== "ready");
   }
   function render(w) {
-    const [desc, icon] = WEATHER[w.code] || ["Conditions inconnues", "🌡️"];
+    const desc = WEATHER[w.code] ;
 
     cityLabelEl.textContent = `CONDITIONS ACTUELLES · ${w.city.toUpperCase()}`;
     tempEl.textContent = `${w.temp}°C`;
