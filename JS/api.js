@@ -23,10 +23,10 @@ if (!plants) {
 
 export async function getWeatherByCity(name) {
   const geoRes = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=fr&format=json`
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&language=fr&format=json`
   );
   const geo = await geoRes.json();
-  const city = geo.results?.[0];
+  const city = geo.results[0];
   if (!city) throw new Error("Ville introuvable");
 
   const res = await fetch(
@@ -36,7 +36,8 @@ export async function getWeatherByCity(name) {
   if (!res.ok) throw new Error("Météo indisponible");
   const data = await res.json();
   const c = data.current;
-console.log({    city: city.name,         
+console.log({
+      city: city.name,         
     country: city.country,   
     population: city.population,
     timezone: city.timezone,
