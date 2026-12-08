@@ -2,7 +2,7 @@
 
 
 export  function renderDashboard(plants) {
-  const section  = document.getElementById("nav-dashboard");
+  const section  = document.getElementById("nav-dashboard");  
   const refsEl   = document.getElementById("kpi-references");
   const unitsEl  = document.getElementById("kpi-units");
   const valueEl  = document.getElementById("kpi-value");

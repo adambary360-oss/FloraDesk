@@ -191,8 +191,6 @@ export function form(plants, cataloge) {
   }
 }
 export async function affichagedemeteo() {
-  // La carte météo n'existe que sur Météo.html : sur les autres pages,
-  // il n'y a rien à afficher, on sort proprement.
   const cardEl = document.getElementById("weather-card");
   if (!cardEl) return;
 
@@ -205,173 +203,86 @@ export async function affichagedemeteo() {
   const windEl = document.getElementById("weather-wind");
   const rainEl = document.getElementById("weather-rain");
 
-  // Sélectionne la bonne option du <select> même si la casse diffère
-  // ("safi" en localStorage vs "Safi" dans le HTML).
-  function syncSelect(city) {
-    if (!citySelect || !city) return;
-    const match = [...citySelect.options].find(
-      (option) => option.value.toLowerCase() === String(city).toLowerCase()
-    );
-    if (match) citySelect.value = match.value;
-  }
+  if (!citySelect || !loadingEl || !errorEl) return;
 
   async function load(city) {
-    if (!city) city = "Safi";
+    const cleanCity = (city || "").trim() || "Safi";
 
-    syncSelect(city);
-    setCity(city);
+    citySelect.value = cleanCity;
+    setCity(cleanCity);
     setState("loading");
 
     try {
-      const weather = await getWeatherByCity(city);
+      const weather = await getWeatherByCity(cleanCity);
       render(weather);
     } catch (err) {
       console.error("Météo :", err.message);
       setState("error");
     }
   }
-const WEATHER = {
-  0: [
-    "Ciel dégagé",
-    "Idéal pour l'exposition directe ; surveillez l'humidité des plantes sensibles au soleil."
-  ],
-  1: [
-    "Plutôt dégagé",
-    "Bonne luminosité générale ; arrosez légèrement si le substrat sèche vite."
-  ],
-  2: [
-    "Partiellement nuageux",
-    "Luminosité douce et équilibrée, favorable à la majorité des plantes d'intérieur et aromatiques."
-  ],
-  3: [
-    "Couvert",
-    "Lumière atténuée ; réduisez légèrement l'arrosage et évitez l'excès d'eau."
-  ],
-  45: [
-    "Brouillard",
-    "Humidité ambiante élevée ; assurez une bonne aération pour limiter les risques fongiques."
-  ],
-  48: [
-    "Brouillard givrant",
-    "Protégez les plantes sensibles du froid et limitez l'arrosage."
-  ],
-  51: [
-    "Bruine légère",
-    "Apport d'eau léger ; vérifiez le drainage avant d'arroser davantage."
-  ],
-  53: [
-    "Bruine modérée",
-    "Humidité régulière ; évitez la stagnation d'eau dans les soucoupes."
-  ],
-  55: [
-    "Bruine forte",
-    "Surveillez l'excès d'humidité et protégez les plantes craignant le détrempage."
-  ],
-  56: [
-    "Bruine verglaçante",
-    "Risque de gel de surface ; mettez les plantes fragiles à l'abri."
-  ],
-  57: [
-    "Bruine verglaçante forte",
-    "Conditions froides et glissantes ; protégez impérativement les plantes sensibles."
-  ],
-  61: [
-    "Pluie légère",
-    "Arrosage naturel modéré ; adaptez l'arrosage manuel selon l'humidité du sol."
-  ],
-  63: [
-    "Pluie modérée",
-    "Évitez de arroser en extérieur et vérifiez que l'eau s'écoule bien."
-  ],
-  65: [
-    "Pluie forte",
-    "Protégez les plantes fragiles et videz les soucoupes pour éviter l'asphyxie racinaire."
-  ],
-  66: [
-    "Pluie verglaçante",
-    "Protégez les végétaux du froid et de la formation de glace."
-  ],
-  67: [
-    "Pluie verglaçante forte",
-    "Mettez les plantes sensibles à l'abri et limitez toute exposition directe."
-  ],
-  71: [
-    "Neige légère",
-    "Protégez les plantes non rustiques du froid et gardez le substrat plutôt sec."
-  ],
-  73: [
-    "Neige modérée",
-    "Évitez l'exposition prolongée au froid pour les plantes d'intérieur ou méditerranéennes."
-  ],
-  75: [
-    "Neige forte",
-    "Sécurisez les plantes sensibles au gel et limitez l'arrosage."
-  ],
-  77: [
-    "Grains de neige",
-    "Protégez les jeunes pousses et les plantes fragiles contre le froid."
-  ],
-  80: [
-    "Averses légères",
-    "Humidité ponctuelle ; vérifiez l'état du terreau avant d'arroser."
-  ],
-  81: [
-    "Averses modérées",
-    "Évitez l'arrosage supplémentaire et contrôlez le drainage."
-  ],
-  82: [
-    "Averses violentes",
-    "Mettez les pots légers ou fragiles à l'abri du ruissellement excessif."
-  ],
-  85: [
-    "Averses de neige",
-    "Protégez les plantes sensibles des variations de température et du gel."
-  ],
-  86: [
-    "Averses de neige fortes",
-    "Gardez les plantes fragiles à l'abri et évitez l'excès d'humidité."
-  ],
-  95: [
-    "Orage",
-    "Abriez les plantes exposées au vent fort, à la pluie et aux chocs thermiques."
-  ],
-  96: [
-    "Orage avec grêle",
-    "Protégez immédiatement les feuilles et tiges fragiles contre les impacts."
-  ],
-  99: [
-    "Orage avec forte grêle",
-    "Mettez toutes les plantes exposées à l'abri si possible et vérifiez les dégâts après l'orage."
-  ]
-};
+
+  const WEATHER = {
+    0: ["Ciel dégagé Idéal pour l'exposition directe ; surveillez l'humidité des plantes sensibles au soleil."],
+    1: ["Plutôt dégagé Bonne luminosité générale ; arrosez légèrement si le substrat sèche vite."],
+    2: ["Partiellement nuageux Luminosité douce et équilibrée, favorable à la majorité des plantes d'intérieur et aromatiques."],
+    3: ["Couvert Lumière atténuée ; réduisez légèrement l'arrosage et évitez l'excès d'eau."],
+    45: ["Brouillard Humidité ambiante élevée ; assurez une bonne aération pour limiter les risques fongiques."],
+    48: ["Brouillard givrant Protégez les plantes sensibles du froid et limitez l'arrosage."],
+    51: ["Bruine légère Apport d'eau léger ; vérifiez le drainage avant d'arroser davantage."],
+    53: ["Bruine modérée Humidité régulière ; évitez la stagnation d'eau dans les soucoupes."],
+    55: ["Bruine forte Surveillez l'excès d'humidité et protégez les plantes craignant le détrempage."],
+    56: ["Bruine verglaçante Risque de gel de surface ; mettez les plantes fragiles à l'abri."],
+    57: ["Bruine verglaçante forte Conditions froides et glissantes ; protégez impérativement les plantes sensibles."],
+    61: ["Pluie légère Arrosage naturel modéré ; adaptez l'arrosage manuel selon l'humidité du sol."],
+    63: ["Pluie modérée Évitez d'arroser en extérieur et vérifiez que l'eau s'écoule bien."],
+    65: ["Pluie forte Protégez les plantes fragiles et videz les soucoupes pour éviter l'asphyxie racinaire."],
+    66: ["Pluie verglaçante Protégez les végétaux du froid et de la formation de glace."],
+    67: ["Pluie verglaçante forte Mettez les plantes sensibles à l'abri et limitez toute exposition directe."],
+    71: ["Neige légère Protégez les plantes non rustiques du froid et gardez le substrat plutôt sec."],
+    73: ["Neige modérée Évitez l'exposition prolongée au froid pour les plantes d'intérieur ou méditerranéennes."],
+    75: ["Neige forte Sécurisez les plantes sensibles au gel et limitez l'arrosage."],
+    77: ["Grains de neige Protégez les jeunes pousses et les plantes fragiles contre le froid."],
+    80: ["Averses légères Humidité ponctuelle ; vérifiez l'état du terreau avant d'arroser."],
+    81: ["Averses modérées Évitez l'arrosage supplémentaire et contrôlez le drainage."],
+    82: ["Averses violentes Mettez les pots légers ou fragiles à l'abri du ruissellement excessif."],
+    85: ["Averses de neige Protégez les plantes sensibles des variations de température et du gel."],
+    86: ["Averses de neige fortes Gardez les plantes fragiles à l'abri et évitez l'excès d'humidité."],
+    95: ["Orage Abriez les plantes exposées au vent fort, à la pluie et aux chocs thermiques."],
+    96: ["Orage avec grêle Protégez immédiatement les feuilles et tiges fragiles contre les impacts."],
+    99: ["Orage avec forte grêle Mettez toutes les plantes exposées à l'abri si possible et vérifiez les dégâts après l'orage."]
+  };
+
   function setState(state) {
     loadingEl.classList.toggle("hidden", state !== "loading");
     errorEl.classList.toggle("hidden", state !== "error");
     cardEl.classList.toggle("hidden", state !== "ready");
   }
+
   function render(w) {
-    const desc = WEATHER[w.code] ;
+
+    const desc = WEATHER[w.code] || "=="
+
 
     cityLabelEl.textContent = `CONDITIONS ACTUELLES · ${w.city.toUpperCase()}`;
     tempEl.textContent = `${w.temp}°C`;
-    descEl.textContent = desc;
+    descEl.textContent = `${desc}`;
     windEl.textContent = `💨 Vent ${w.wind} km/h`;
     rainEl.textContent = `💧 Pluie ${Number(w.rain).toFixed(1)} mm`;
 
     setState("ready");
   }
 
-  let city = getCity() || "safi"
+  const city = getCity() || "Safi";
+  load(city);
 
-  load(city)
-
-  citySelect.addEventListener("change", () => load(citySelect.value));
+  citySelect.addEventListener("change", () => {
+    const val = citySelect.value.trim();
+    if (val) load(val);
+  });
 
   document.getElementById("btn-state-loading")?.addEventListener("click", () => setState("loading"));
   document.getElementById("btn-state-error")?.addEventListener("click", () => setState("error"));
   document.getElementById("btn-state-retry")?.addEventListener("click", () => load(citySelect.value));
-
-
 }
 export async function filtrage(plants, cataloge) {
   const filtercategory = document.getElementById("filtercategory");
