@@ -284,39 +284,7 @@ export async function affichagedemeteo() {
   document.getElementById("btn-state-error")?.addEventListener("click", () => setState("error"));
   document.getElementById("btn-state-retry")?.addEventListener("click", () => load(citySelect.value));
 }
-export async function filtrage(plants, cataloge) {
-  const filtercategory = document.getElementById("filtercategory");
-  const sortselect = document.getElementById("sortselect");
-  if (!sortselect || !filtercategory || !cataloge) return;
 
-  function update() {
-    const category = filtercategory.value;
-    const sort = sortselect.value;
-    const source = [...plants];
-    console.log(category);
-
-    const list = category ? source.filter((plant) => plant.category === category) : [...source];
-
-    if (sort === "name-desc") {
-      list.sort((a, b) => b.name.localeCompare(a.name));
-    } else if (sort === "price-asc") {
-      list.sort((a, b) => Number(a.price) - Number(b.price));
-    } else if (sort === "price-desc") {
-      list.sort((a, b) => Number(b.price) - Number(a.price));
-    } else if (sort === "qty-asc") {
-      list.sort((a, b) => Number(a.quantity) - Number(b.quantity));
-    } else if (sort === "qty-desc") {
-      list.sort((a, b) => Number(b.quantity) - Number(a.quantity));
-    } else {
-      list.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    affichageplante(cataloge, list);
-  }
-
-  filtercategory.addEventListener("change", update);
-  sortselect.addEventListener("change", update);
-}
 export function filtragerecherch(plants, cataloge) {
   const searchInput = document.getElementById("search-input");
   const filtercategory = document.getElementById("filtercategory");

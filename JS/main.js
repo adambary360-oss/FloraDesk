@@ -1,5 +1,5 @@
 import {getWeatherByCity, getPlantsData  } from "./api.js";
-import { affichageplante, form,filtragerecherch ,affichagedemeteo, filtrage } from "./affichage.js";
+import { affichageplante, form,filtragerecherch ,affichagedemeteo } from "./affichage.js";
 import { getStorege, setStorage } from "./storege.js";
 import {modifier ,Supprimer} from "./modification.js"
 import { renderDashboard } from "./dashboard.js";
